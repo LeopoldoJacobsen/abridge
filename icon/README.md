@@ -9,5 +9,6 @@ ABridge mark. Source of truth for art lives here.
 | Icon Composer | `AppIcon.icon/` | Dock / app icon (authored; do not re-export). Copied to `ABridge/AppIcon.icon` for Xcode. |
 | Menu bar | `ABridge/Assets.xcassets/MenuBarMark.imageset` | Template PNGs from the SVG (`just gen-menubar-icons`) |
 | README | `mark.png`, `mark-dark.png` | Light / dark AppIcon tiles for the GitHub header |
+| Social preview | `social-preview.png` | 1280 × 640 image for GitHub’s repository settings |
 
 Requires `magick` and `potrace` (`brew install imagemagick potrace`).

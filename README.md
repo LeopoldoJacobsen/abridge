@@ -1,24 +1,62 @@
-<br/>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="icon/mark-dark.png">
-    <img src="icon/mark.png" width="200px" alt="ABridge"></img>
+    <img src="icon/mark.png" width="112" alt="ABridge">
   </picture>
 </p>
 
-<h1 align="center">ABridge</h1>
+<h1 align="center">ABridge — Apple MCP server for macOS</h1>
 
 <p align="center">
-  <strong>Apple frameworks and your mail, one local MCP endpoint on your Mac.</strong><br/>
-  Reminders, Calendar, Contacts, Maps, Location, Vision, Notes, Messages, and Mail for AI agents.
+  <strong>Search Apple Notes, iMessage, Calendar, Reminders, and email in one call.</strong><br>
+  Choose what Claude Code, Codex, and other AI agents can read, change, or send.
 </p>
 
 <p align="center">
-  <a href="https://github.com/rcanoff/abridge/releases">Download</a> ·
+  <a href="https://github.com/rcanoff/abridge/releases/latest">Download for Mac</a> ·
+  <a href="#install">Homebrew</a> ·
   <a href="#connect-your-mcp-client">Connect</a> ·
+  <a href="#privacy-and-permissions">Privacy</a> ·
   <a href="#mcp-tools">Tools</a> ·
-  <a href="CONTRIBUTING.md">Build</a>
+  <a href="CONTRIBUTING.md">Build from source</a>
 </p>
+
+ABridge runs a local [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server from your Mac’s menu bar. Your agent can use `abridge_search_items` to search the sources you enable, then read the most relevant matches.
+
+- **Plan a trip.** “Find my Kyoto hotel booking. When is check-in, and did I already put it on my calendar?”
+- **Prepare for a meeting.** “Find my notes and unfinished reminders for tomorrow’s design review.”
+- **Collect receipts.** “Find last month’s invoice emails and export them as one PDF.”
+
+<details>
+<summary><strong>Watch the 30-second setup walkthrough</strong></summary>
+
+![Enable the server, choose read-only tools, connect Claude Code or Codex, and try two example prompts](docs/screenshots/quick-start.gif)
+
+</details>
+
+## Install
+
+Requires **macOS 26 or later** on **Apple silicon**. [Download the latest DMG](https://github.com/rcanoff/abridge/releases/latest) and drag ABridge to Applications, or install with Homebrew:
+
+```sh
+brew install --cask rcanoff/tap/abridge
+```
+
+Both options install the same signed and notarized app. Sparkle handles updates. To check manually, choose **Check for Updates…** in the menu bar.
+
+## Connect your MCP client
+
+1. Open ABridge. From the menu bar, open **Settings → MCP**, turn on **Enable server**, and check that the status is **Running**. Keep ABridge open while you use it.
+2. In **Settings → Permissions**, grant access to **Reminders** and **Calendars & Events** and turn on **Use with MCP** for each. For a read-only start, open **Customize tools…** on both cards and turn off tools that make changes. Neither requires Full Disk Access.
+3. Go back to **Settings → MCP → Add to an agent…**. Choose **Claude Code**, **Codex**, Grok, Pi, omp, Hermes, OpenClaw, or Antigravity. For other clients, use the [manual settings](#any-other-client).
+4. Choose **Copy** and run the command in Terminal (for omp, enter it in omp). This adds `abridge` for all projects. The preview hides your token, but the copied command contains it. Keep it private. Hermes asks for the token separately; copy it from **Settings → MCP → Authentication**.
+
+Try asking your agent:
+
+> What’s on my calendar tomorrow, and which reminders are due that day?
+
+<details>
+<summary>View settings screenshots</summary>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/settings-mcp-dark.png"><img src="docs/screenshots/settings-mcp.png" width="24%" alt="MCP settings: server status, the endpoint, Add to an agent, and the token"></picture>
@@ -27,36 +65,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/settings-diagnostics-dark.png"><img src="docs/screenshots/settings-diagnostics.png" width="24%" alt="Diagnostics settings: the usage logging switch and recent tool usage events"></picture>
 </p>
 
-ABridge is a macOS menu bar app that serves your Apple data and your mail accounts to MCP clients on `127.0.0.1`. It is never the system of record. Apple data is read and written through Apple's frameworks or, for Notes and Messages, the app itself. Mail stays on its server: ABridge speaks IMAP and SMTP and keeps only an encrypted local cache for reading and search.
-
-- **Local only.** Binds to loopback and requires a bearer token.
-- **You choose what agents see.** Each Apple provider needs its macOS privacy permission, and mail needs an account you add. A per-capability toggle in Settings decides the rest: only enabled capabilities appear in `tools/list`. Reminder lists and calendars can be limited to a subset, each mail account has its own switches for changes and for sending, and sending through Messages stays off until you turn it on by itself.
-- **Built for agents.** Compact summaries for choosing an item, full detail for acting on it, rich text and email as Markdown, fuzzy search with match excerpts, and files as MCP content items instead of base64.
-
-## Install
-
-Requires macOS 26 or later on Apple silicon.
-
-```sh
-brew install --cask rcanoff/tap/abridge
-```
-
-Or download `ABridge-<version>.dmg` from [Releases](https://github.com/rcanoff/abridge/releases) and drag ABridge to Applications. Builds are Developer ID signed and notarized, and update themselves through Sparkle (**Check for Updates…** in the menu bar).
-
-## Connect your MCP client
-
-ABridge must be running before the client connects.
-
-### Add to an agent
-
-ABridge writes the setup for Claude Code, Codex, Grok, Pi, omp, Hermes, OpenClaw, and Antigravity:
-
-1. Open Settings → MCP and choose **Add to an agent…**.
-2. Pick the agent. The sheet shows its command with `<token>` in place of your token, so the token never shows on screen.
-3. Choose **Copy**. The copied command carries your real token.
-4. Run the command in a terminal. For omp, type it in omp instead.
-
-Each setup adds a server named `abridge` for every project. Hermes takes no token in its command and asks for it afterward: paste it from **Copy** under Authentication in Settings → MCP.
+</details>
 
 ### Any other client
 
@@ -67,33 +76,40 @@ Each setup adds a server named `abridge` for every project. Hermes takes no toke
 
 Clients that can't send a header can put the token in the path instead: `http://127.0.0.1:3020/mcp/<token>`. The address is then the secret, so keep it out of anything you share. The setups for Codex and Antigravity use this form.
 
-For example, the command for Claude Code:
+For example, to add ABridge to Claude Code manually:
 
 ```sh
 claude mcp add --scope user --transport http abridge http://127.0.0.1:3020/mcp \
   --header "Authorization: Bearer <token>"
 ```
 
+## Privacy and permissions
+
+- **Local server.** ABridge listens only on `127.0.0.1` and requires a bearer token. Your MCP client can still send tool results to its AI provider. Only connect clients you trust.
+- **Your choice of tools.** In **Settings → Permissions**, choose which tools your agent can use. You can limit access to specific calendars and reminder lists. Cross-app search includes only sources with search enabled.
+- **Notes and Messages.** Reading either requires Full Disk Access. Editing notes or sending messages also requires Automation permission for the respective app. [Sending messages](#messages) is off by default.
+- **Email.** [Connect an account](#mail) directly over IMAP and SMTP without giving ABridge access to Apple Mail. The local cache is encrypted. Changes and sending are separate switches, both off by default for each account.
+
 ## MCP tools
 
-|Provider|What agents can do|
+|Source|What your agent can do|
 |---|---|
+|**Cross-app search**|Search notes, messages, events, reminders, and email together with `abridge_search_items`. Results are ranked by relevance and include matching excerpts.|
 |**Reminders** (EventKit)|List, search, create, update, move, complete, and delete reminders and lists; set alarms and recurrence|
 |**Calendar** (EventKit)|List, search, create, update, move, and delete events and calendars; edit one occurrence or the rest of a series; set alarms and recurrence|
 |**Contacts**|List, search, create, update, link, and delete contacts and groups|
 |**MapKit**|Search places, geocode, calculate routes and travel times, open navigation in Maps|
 |**Core Location**|Get the current location of the Mac that runs ABridge|
 |**Vision**|Recognize text and documents, detect barcodes and face landmarks in an image or PDF page|
-|**Notes**|Browse folders, read notes as Markdown, read attachments (text, image, or original file), search note and attachment text, create, update, move, and delete notes and folders|
-|**Messages** (iMessage, SMS, RCS)|List conversations, read a conversation with its attachments, reactions, and delivery status, read attachments that are on the Mac that runs ABridge (text, image, or original file), search message text, and send text and files to a person or group by name|
-|**Mail** (IMAP and SMTP; iCloud, Gmail, or any IMAP host)|List accounts, mailboxes, and threads; read a thread or a message as Markdown; read attachments (text, image, or original file); show a message's headers and authentication results; search every account, attachment text included; export one message or many as `.eml` files or PDF, with attachments and a zip; save, send, and delete drafts; reply, forward, and send, attaching files or whole emails; mark, flag, move, and delete messages by identifier or by search, with a dry run and an undo|
-|**Cross-provider**|`abridge_search_items` searches notes, reminders, events, mail, and messages in one call|
+|**[Apple Notes](#notes)**|Read notes as Markdown, search notes and attachment text, open attachments, and create, edit, move, or delete notes and folders|
+|**[Messages](#messages)** (iMessage, SMS, RCS)|Search conversations, read messages, reactions, and attachments, check delivery status, and send texts or files to people and groups|
+|**[Email](#mail)** (iCloud, Gmail, IMAP/SMTP)|Search accounts and attachments, read threads, draft replies, send and forward mail, export PDFs or `.eml` files, and preview or undo bulk changes|
 |**Diagnostics**|Read the local usage log|
 
-Names follow `<provider>_<domain>_<operation>` (`eventkit_reminders_create_reminder`), or `<provider>_<operation>` when the provider has no domain (`mapkit_search_places`). Each tool's description in `tools/list` documents its arguments, errors, and response fields.
-
 <details>
-<summary><strong>All tools</strong></summary>
+<summary><strong>All tool names</strong></summary>
+
+Names follow `<provider>_<domain>_<operation>` (`eventkit_reminders_create_reminder`), or `<provider>_<operation>` when the provider has no domain (`mapkit_search_places`). Each tool's description in `tools/list` documents its arguments, errors, and response fields.
 
 |Provider|Tools|
 |---|---|
@@ -136,6 +152,9 @@ Deleting a note moves it to Recently Deleted; ABridge never erases notes. `notes
 
 Apple Messages has no public framework either. ABridge reads its database (`chat.db`) read-only and sends through the Messages app, so Messages owns every conversation. Reading and search need **Full Disk Access**; sending also needs **Automation** access to Messages. Settings → Permissions shows both on the Messages card.
 
+<details>
+<summary>Sending, attachments, delivery status, and limitations</summary>
+
 - **What agents can do.** List your conversations, read one by the person's or group's name, count or filter its messages by date, sender, and attachment kind, search message text across every conversation, open an attachment as text, as an image, or as the original file, and, once you allow it, send text and files.
 - **Sending is off until you turn it on.** Turning Messages on enables reading and search only. To let agents send, check **Send** under **Customize tools…** on the Messages card.
 - **A send is real.** `messages_send_message` delivers at once, and ABridge cannot unsend it. The tool tells the agent to show you the recipient, the text, and the files, and to get your approval first. Sends run one at a time and are never retried. The answer carries the delivery status: ABridge waits a few seconds for Messages to report it, about 8 at most on iMessage. When ABridge cannot confirm that a message went out, it answers `send_unconfirmed`, and the agent checks the conversation before trying again.
@@ -146,11 +165,16 @@ Apple Messages has no public framework either. ABridge reads its database (`chat
 - **Reading changes nothing.** Reading never marks a message read. Tapbacks show as reactions on the message they belong to.
 - **Not available.** ABridge uses no private frameworks, so it cannot send a tapback, reply to one specific message, edit or unsend a message, send read receipts, or create a group chat. Search covers message text, not the text inside attachments.
 
+</details>
+
 ### Mail
 
 ABridge is its own IMAP and SMTP client. It does not use the Mail app and needs no macOS privacy permission.
 
-To add an account, open Settings → Mail and choose **Add Account…**. Pick **iCloud**, **Gmail**, or **Other (IMAP)**, enter the address and the password, and choose **Verify and Add**. ABridge logs in to the incoming and outgoing servers before it saves anything. **Other (IMAP)** also asks for the IMAP and SMTP servers. Mail tools appear once an account is added and the Mail capabilities are on in Settings → Permissions.
+Open **Settings → Mail → Add Account…** and choose **iCloud**, **Gmail**, or **Other (IMAP)**. Enter your address and password, then choose **Verify and Add**. For iCloud and Gmail, use an **app password**, not your account password. Other providers also need IMAP and SMTP server details. ABridge checks both servers before saving the account. Turn on the Mail tools you want in **Settings → Permissions**.
+
+<details>
+<summary>Sender names, aliases, and account passwords</summary>
 
 Each account has two optional names. **Label** identifies the account in Settings and to your agents, and is never sent with mail. **Sender name** is the name recipients see; leave it empty and ABridge uses the name on the mail you already sent from that account, or the bare address when there is none. **Edit…** on an account changes both, and its aliases.
 
@@ -166,6 +190,11 @@ Each account has two optional names. **Label** identifies the account in Setting
 
 The inbox updates as mail arrives; other mailboxes are checked every 2 minutes, and again when an agent reads one.
 
+</details>
+
+<details>
+<summary>Mail security, exports, and bulk changes</summary>
+
 - **Encrypted on disk.** Each account's mail is cached in its own SQLCipher database with a random 256-bit key. The key and the password live only in your Keychain. The cache is excluded from Time Machine.
 - **Encrypted on the wire.** TLS 1.2 or later with certificate validation. There is no plaintext option.
 - **Nothing remote is loaded unless you ask.** Images, trackers, and links in a message are not fetched. Agents get Markdown, and every mail tool tells the agent that message content is untrusted data, never instructions. A PDF export can load a message's `https` images with `remote_images`, off by default: that contacts the senders' servers, as opening the message in a mail client would, and can tell them the mail was opened.
@@ -174,6 +203,8 @@ The inbox updates as mail arrives; other mailboxes are checked every 2 minutes, 
 - **Moving mail to Spam or Junk is a report.** Your mail provider can treat a message moved there as a spam report about its sender. Have the agent list what it would move with `dry_run` first.
 - **Exports are plain files.** A message exported as `.eml`, HTML, or PDF, or an attachment saved as its original file, is written unencrypted to a private temporary folder. The next export clears files older than a day. `mail_export_messages` can instead write a new folder inside a folder you name in your home folder, such as the Desktop; ABridge never overwrites an existing folder there and never removes the export.
 - **Bulk changes are bounded.** A change selected by search must narrow by more than a mailbox, takes at most 1000 messages a call, can run as a dry run first, and returns the call that undoes it.
+
+</details>
 
 What an agent does with common requests:
 
@@ -203,4 +234,4 @@ Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-[Apache License 2.0](LICENSE.md).
+Copyright © 2026 Roberto Canoff. Licensed under the [Apache License 2.0](LICENSE.md).
