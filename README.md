@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://rcanoff.github.io/abridge/">Website</a> ·
   <a href="https://github.com/rcanoff/abridge/releases/latest">Download for Mac</a> ·
   <a href="#install">Homebrew</a> ·
   <a href="#connect-your-mcp-client">Connect</a> ·
