@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABridge — Apple MCP server for macOS | Claude Code &amp; Codex</title>
+  <meta name="description" content="Search Apple Notes, iMessage, Calendar, Reminders and email in one call from Claude Code or Codex. ABridge is a free, open-source MCP server for your Mac.">
+  <link rel="canonical" href="https://rcanoff.github.io/abridge/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" href="assets/app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ABridge — Your Mac, one prompt away.">
+  <meta property="og:description" content="Connect Claude Code, Codex and other AI agents to your Apple apps with a local MCP server.">
+  <meta property="og:url" content="https://rcanoff.github.io/abridge/">
+  <meta property="og:image" content="https://rcanoff.github.io/abridge/assets/share.jpg">
+  <meta property="og:image:alt" content="ABridge, an Apple MCP server for macOS, above an illustration of the Golden Gate Bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/instrument-serif-italic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ABridge",
+    "url": "https://rcanoff.github.io/abridge/",
+    "image": "https://rcanoff.github.io/abridge/assets/app-icon.png",
+    "description": "A local Model Context Protocol server for Apple Notes, Messages, Calendar, Reminders, email and other Mac tools.",
+    "operatingSystem": "macOS 26 or later",
+    "processorRequirements": "Apple silicon",
+    "applicationCategory": "UtilitiesApplication",
+    "downloadUrl": "https://github.com/rcanoff/abridge/releases/latest",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#examples">Skip to examples</a>
+  <div class="hero">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/golden-gate-tall.webp">
+      <img class="landscape" src="assets/golden-gate.webp" alt="" width="2560" height="1504" fetchpriority="high">
+    </picture>
+    <header class="topbar">
+      <a class="brand" href="./"><img src="assets/abridge.png" alt="" width="34" height="34">ABridge</a>
+      <button class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#examples">Examples</a>
+        <a href="#apps">Apps</a>
+        <a href="#setup">Setup</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/rcanoff/abridge">
+        <img src="assets/github.svg" alt="" width="19" height="19">GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <div class="intro">
+      <div class="fan" aria-hidden="true">
+        <img src="assets/notes.webp" alt="">
+        <img src="assets/messages.webp" alt="">
+        <img src="assets/calendar.webp" alt="">
+        <img src="assets/mail.webp" alt="">
+        <img src="assets/reminders.webp" alt="">
+      </div>
+      <h1>Your Mac, <em>one prompt away.</em></h1>
+      <p class="hero-copy">ABridge connects Claude Code, Codex, and other AI&nbsp;agents to your Apple apps through one local MCP&nbsp;server.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/rcanoff/abridge/releases/latest" title="Download the latest DMG from GitHub Releases">
+          <img src="assets/apple.svg" width="20" height="20" alt="">Download for Mac
+        </a>
+        <a class="button secondary" href="#examples">See how it works
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <p class="spec">Free &amp; open source <span>·</span> macOS 26+ <span>·</span> Apple silicon</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="wrap split" id="examples" aria-labelledby="examples-title">
+      <div>
+        <h2 id="examples-title">One question, <em>several apps.</em></h2>
+        <p>Your agent can search across the apps you enable in a single call, then open the matches it needs.</p>
+        <fieldset class="scenarios">
+          <legend class="sr-only">Choose an example</legend>
+          <label>
+            <input type="radio" name="example" aria-controls="trip-answer" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15-6-4 2-1 6 1 5-6q4-4 5-2t-2 5l-6 5 1 6-1 2-4-6Zm-4 1-3 3m5-1-3 3"/></svg>
+            Plan a trip
+          </label>
+          <label>
+            <input type="radio" name="example" aria-controls="dinner-answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5q0 3 3 3t3-3V3m9 18V3q-5 3-5 10h5"/></svg>
+            Check dinner plans
+          </label>
+          <label>
+            <input type="radio" name="example" aria-controls="review-answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/></svg>
+            Prepare for a meeting
+          </label>
+        </fieldset>
+      </div>
+      <div class="demo" aria-live="polite">
+        <div class="chat">
+          <div class="chat-header"><img src="assets/abridge.png" width="20" height="20" alt="">Example chat <small>Sample data</small></div>
+          <div class="answer" id="trip-answer">
+            <p class="question">When is check-in at my Kyoto hotel? Did I put it on my calendar?</p>
+            <p>Check-in at <strong>Hotel Kamo</strong> starts at <strong>3 PM on October 12</strong>. It’s already on your calendar. Your train arrives at Kyoto Station at 2:10 PM, so you have 50 minutes.</p>
+            <details>
+              <summary><img src="assets/mail.webp" alt=""><img src="assets/calendar.webp" alt=""><img src="assets/notes.webp" alt="">3 sources</summary>
+              <ul><li><b>Email</b> Booking confirmed · Hotel Kamo, Oct 12, 3 PM</li><li><b>Calendar</b> Hotel check-in · Oct 12, 3 PM</li><li><b>Notes</b> Kyoto itinerary · Train arrives at 2:10 PM</li></ul>
+            </details>
+          </div>
+          <div class="answer" id="dinner-answer">
+            <p class="question">Where did we land for dinner on Friday? Was I bringing anything?</p>
+            <p>You’re meeting at <strong>Maya’s place at 7 PM</strong> on Friday. You offered to bring dessert, and there’s a reminder to pick up a lemon tart at 5 PM.</p>
+            <details>
+              <summary><img src="assets/messages.webp" alt=""><img src="assets/reminders.webp" alt="">2 sources</summary>
+              <ul><li><b>Messages</b> Friday dinner · “Mine at 7?” “I’ll bring dessert.”</li><li><b>Reminders</b> Pick up the lemon tart · Friday, 5 PM</li></ul>
+            </details>
+          </div>
+          <div class="answer" id="review-answer">
+            <p class="question">What do I still need for tomorrow’s design review?</p>
+            <p>The review is at <strong>10 AM tomorrow</strong>. Your notes say the team wants to see both layouts. The one open task is to <strong>add mobile screenshots</strong> to the deck.</p>
+            <details>
+              <summary><img src="assets/calendar.webp" alt=""><img src="assets/notes.webp" alt=""><img src="assets/reminders.webp" alt="">3 sources</summary>
+              <ul><li><b>Calendar</b> Design review · Tomorrow, 10 AM</li><li><b>Notes</b> Walk the team through both layouts</li><li><b>Reminders</b> Add mobile screenshots to the review deck</li></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="apps" aria-labelledby="apps-title">
+      <div class="section-heading">
+        <h2 id="apps-title">Choose <em>what to share.</em></h2>
+        <a class="text-link" href="https://github.com/rcanoff/abridge#mcp-tools">All MCP tools ↗</a>
+      </div>
+      <div class="catalog">
+        <div>
+          <img src="assets/notes.webp" alt="">
+          <h3>Apple Notes</h3>
+          <p>Search notes and attachment text, read Markdown, and organize folders.</p>
+          <a class="text-link" href="claude-code-apple-notes/">Use Notes with Claude Code →</a>
+        </div>
+        <div>
+          <img src="assets/messages.webp" alt="">
+          <h3>Messages</h3>
+          <p>Find conversations, read iMessage, SMS, and RCS threads, and open attachments.</p>
+          <a class="text-link" href="imessage-mcp/">Search iMessage with MCP →</a>
+        </div>
+        <div>
+          <img src="assets/reminders.webp" alt="">
+          <h3>Reminders</h3>
+          <p>Find open tasks, change due dates, and complete reminders on the lists you allow.</p>
+          <a class="text-link" href="codex-apple-reminders/">Use Reminders with Codex →</a>
+        </div>
+        <div>
+          <img src="assets/calendar.webp" alt="">
+          <h3>Calendar</h3>
+          <p>Check your schedule or move a meeting without changing the rest of the series.</p>
+        </div>
+        <div>
+          <img src="assets/mail.webp" alt="">
+          <h3>Email</h3>
+          <p>Search iCloud, Gmail, and other IMAP accounts, draft replies, and export receipts to PDF.</p>
+        </div>
+        <div>
+          <img src="assets/app-icon.png" alt="">
+          <h3>More Mac tools</h3>
+          <p>Look up contacts, get directions with Maps, and extract text from scans with Apple Vision.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="setup-title">Get <em>started.</em></h2>
+          <p><a class="text-link" href="https://github.com/rcanoff/abridge/releases/latest">Download the latest DMG ↗</a> and drag ABridge to Applications, or install it with Homebrew.</p>
+          <div class="command">
+            <code>brew install --cask rcanoff/tap/abridge</code>
+            <button type="button" class="copy" aria-label="Copy Homebrew command" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-1-1H5Q3 3 3 5v9q0 2 2 2"/></svg>
+            </button>
+            <span role="status"></span>
+          </div>
+          <ol class="steps">
+            <li><h3>Start the server</h3>Open ABridge from the menu bar. In <b>Settings → MCP</b>, turn on <b>Enable server</b> and look for the green Running status.</li>
+            <li><h3>Pick your tools</h3>Open <b>Permissions</b>. Grant Reminders and Calendars &amp; Events access, then turn on <b>Use with MCP</b>. For read-only access, turn off tools that make changes under <b>Customize tools…</b></li>
+            <li><h3>Connect your agent</h3>Open <b>MCP → Add to an agent…</b> and choose Claude Code or Codex. Copy the command and run it in Terminal. It contains your private token. Keep ABridge open.</li>
+          </ol>
+        </div>
+        <fieldset class="screens">
+          <legend class="sr-only">Preview ABridge settings</legend>
+          <div class="switch">
+            <label><input type="radio" name="settings" checked aria-controls="mcp-screen">MCP</label>
+            <label><input type="radio" name="settings" aria-controls="permissions-screen">Permissions</label>
+          </div>
+          <a href="assets/mcp.webp" id="mcp-screen"><img loading="lazy" src="assets/mcp.webp" width="1152" height="1248" alt="Enlarge MCP settings, showing a running server and Add to an agent"></a>
+          <a href="assets/permissions.webp" id="permissions-screen"><img loading="lazy" src="assets/permissions.webp" width="1152" height="1248" alt="Enlarge Permissions settings, showing Use with MCP and Customize tools for each app"></a>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common <em>questions.</em></h2>
+      <div class="questions">
+        <details>
+          <summary>What is an MCP server?</summary>
+          <p>The Model Context Protocol lets an AI client discover and call tools. ABridge is a menu bar app that provides those tools on your Mac. Your agent asks for results and writes the answer. ABridge doesn’t run an AI model.</p>
+        </details>
+        <details>
+          <summary>Does my data stay on my Mac?</summary>
+          <p>The server listens only on <code>127.0.0.1</code> and requires a token, but your AI client may send tool results to its model provider. Only connect clients you trust. Email connects directly to your mail provider over IMAP and SMTP and uses an encrypted local cache.</p>
+        </details>
+        <details>
+          <summary>Do I have to grant Full Disk Access?</summary>
+          <p>Only to read Apple Notes or Messages. Start with Calendar and Reminders if you prefer. You can restrict access to individual calendars and lists. Editing notes or sending messages also requires macOS Automation permission for the respective app.</p>
+        </details>
+        <details>
+          <summary>Can my agent send messages or email?</summary>
+          <p>Sending starts off for both. Sending a message requires enabling Send on the Messages card. Each email account has separate switches for drafts and changes, and for sending. An enabled send is real, so review the recipient and contents before asking your agent to send.</p>
+        </details>
+        <details>
+          <summary>Which other agents can I connect?</summary>
+          <p>ABridge also has setup commands for Grok, Pi, omp, Hermes, OpenClaw, and Antigravity. For another client that supports local HTTP MCP servers, use the <a href="https://github.com/rcanoff/abridge#any-other-client">manual connection settings</a>.</p>
+        </details>
+        <details>
+          <summary>What do I need to run ABridge?</summary>
+          <p>A Mac with Apple silicon running macOS 26 or later and an MCP client. ABridge is free under the Apache 2.0 license. Your AI provider may charge for its services. The Homebrew cask and DMG install the same signed and notarized app.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="./"><img src="assets/abridge.png" width="29" height="29" alt="">ABridge</a>
+    <a href="https://github.com/rcanoff/abridge">GitHub ↗</a>
+    <a href="https://github.com/rcanoff/abridge/releases">Releases ↗</a>
+    <a href="https://github.com/rcanoff/abridge/issues">Support ↗</a>
+    <a href="https://github.com/rcanoff/abridge/blob/main/LICENSE.md">Apache 2.0 ↗</a>
+  </footer>
+</body>
+</html>

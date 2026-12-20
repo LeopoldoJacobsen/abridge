@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Apple Reminders with Codex on macOS via MCP | ABridge</title>
+  <meta name="description" content="Connect Codex to Apple Reminders and Calendar with a local MCP server. Limit access to selected lists and plan your day without granting Full Disk Access.">
+  <link rel="canonical" href="https://rcanoff.github.io/abridge/codex-apple-reminders/">
+  <link rel="icon" href="../assets/app-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Apple Reminders with Codex on macOS via MCP">
+  <meta property="og:description" content="Read selected reminder lists and check your calendar from Codex without Full Disk Access.">
+  <meta property="og:url" content="https://rcanoff.github.io/abridge/codex-apple-reminders/">
+  <meta property="og:image" content="https://rcanoff.github.io/abridge/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body class="guide">
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/abridge.png" alt="" width="34" height="34">ABridge</a>
+    <a class="text-link" href="../#setup">Get started →</a>
+  </header>
+  <main class="wrap">
+    <a href="../#apps">← All apps</a>
+    <h1>Use <em>Apple Reminders</em> with Codex.</h1>
+    <p>Ask Codex which tasks are due before your next meeting. You can give it one reminder list and one calendar without turning on Full Disk Access or sharing your messages.</p>
+
+    <h2>1. Start ABridge</h2>
+    <p>On an Apple silicon Mac running macOS 26 or later, <a href="../#setup">install ABridge</a>. Open the menu bar app. In <b>Settings → MCP</b>, turn on <b>Enable server</b> and check for the green Running status.</p>
+    <h2>2. Choose a list</h2>
+    <p>Go to <b>Settings → Permissions → Reminders</b>. Grant macOS access, turn on <b>Use with MCP</b>, and select the lists Codex can see. Under <b>Customize tools…</b>, leave reading and search on and turn off tools that make changes.</p>
+    <p>For meeting times, repeat this under <b>Calendars &amp; Events</b>. Choose only the calendars you need.</p>
+    <h2>3. Add the server to Codex</h2>
+    <p>Choose <b>Settings → MCP → Add to an agent… → Codex</b>. Copy and run the command in Terminal. This adds ABridge for all projects. The copied URL contains your token, even though the preview hides it. Keep the entire URL private.</p>
+    <img src="../assets/mcp.webp" loading="lazy" width="1152" height="1248" alt="ABridge MCP settings showing the Running status and Add to an agent button">
+    <h2>4. Ask about your day</h2>
+    <p>Keep ABridge running, open a Codex session, and try:</p>
+    <blockquote>List my overdue and due-today reminders. Suggest a time to tackle them before my first afternoon meeting. Don’t change anything.</blockquote>
+    <p>If Codex misses a task, check that its list is included in ABridge. To let Codex complete tasks later, enable the completion tool for Reminders. You can leave creation and deletion off.</p>
+    <p>Codex may send tool results to its model provider. <a href="../#faq">Learn about local access and privacy</a>.</p>
+  </main>
+</body>
+</html>
