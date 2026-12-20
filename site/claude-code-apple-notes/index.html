@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Claude Code to Apple Notes with MCP | ABridge</title>
+  <meta name="description" content="Set up a local Apple Notes MCP server for Claude Code on macOS. Find meeting notes and scan text, read Markdown, and keep edits disabled.">
+  <link rel="canonical" href="https://rcanoff.github.io/abridge/claude-code-apple-notes/">
+  <link rel="icon" href="../assets/app-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Connect Claude Code to Apple Notes with MCP">
+  <meta property="og:description" content="Search notes and read Markdown from Claude Code with read-only tools on your Mac.">
+  <meta property="og:url" content="https://rcanoff.github.io/abridge/claude-code-apple-notes/">
+  <meta property="og:image" content="https://rcanoff.github.io/abridge/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body class="guide">
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/abridge.png" alt="" width="34" height="34">ABridge</a>
+    <a class="text-link" href="../#setup">Get started →</a>
+  </header>
+  <main class="wrap">
+    <a href="../#apps">← All apps</a>
+    <h1>Connect Claude&nbsp;Code to <em>Apple Notes.</em></h1>
+    <p>ABridge lets Claude Code find notes and read them as Markdown, including tables, checklists, and links to attachments. Start with reading and search so your notes stay unchanged.</p>
+
+    <h2>1. Enable the local MCP server</h2>
+    <p>On an Apple silicon Mac running macOS 26 or later, <a href="../#setup">install ABridge</a>. Open the menu bar app and turn on <b>Settings → MCP → Enable server</b>. Leave ABridge running.</p>
+    <h2>2. Allow reading, not editing</h2>
+    <p>In <b>Settings → Permissions → Notes</b>, follow the prompt to grant ABridge Full Disk Access in System Settings. This is a system-wide macOS permission, not a grant limited to one folder. Reopen ABridge if macOS asks.</p>
+    <p>Enable <b>Use with MCP</b> for Notes. Under <b>Customize tools…</b>, leave only read and search enabled. You don’t need Automation unless you want Claude Code to make changes through Notes.</p>
+    <img src="../assets/permissions.webp" loading="lazy" width="1152" height="1248" alt="The Notes card in ABridge Permissions with Customize tools and the status of both macOS permissions">
+    <h2>3. Add ABridge to Claude Code</h2>
+    <p>Choose <b>Settings → MCP → Add to an agent… → Claude Code</b>. Copy the command and run it in Terminal. It adds <code>abridge</code> for all projects and includes your private token. Don’t paste it into chat or a shared file.</p>
+    <p>In Claude Code, run <code>/mcp</code> to check that ABridge is connected. Try a topic you know is in Notes:</p>
+    <blockquote>Find my notes about the kitchen renovation. Which countertop sizes did I write down? Include the note titles.</blockquote>
+    <h2>What about scans and attachments?</h2>
+    <p>Search includes text saved with attachments. If a scan has no saved text, you can separately enable Vision and ask Claude Code to read the scan. Make sure the note and its files have downloaded to the Mac.</p>
+    <p>The connection to ABridge is local. Claude Code may send the notes it reads to its model provider. <a href="../#faq">See how permissions work</a>.</p>
+  </main>
+</body>
+</html>
